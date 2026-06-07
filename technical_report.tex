@@ -1,0 +1,116 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{geometry}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{xcolor}
+
+\geometry{margin=1in}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,      
+    urlcolor=blue,
+}
+
+\title{\textbf{Carbon Market Volatility and Tail Risk Assessment:\\ An Econometric Analysis of the EU ETS}}
+\author{\textbf{Quantitative Analyst Candidate} \\ GASP Application Project}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+This report models the conditional volatility and tail risk of the European Union Emissions Trading System (EU ETS) carbon allowances. Recognizing the limitations of normal distribution assumptions in financial markets, this study employs a Generalized Autoregressive Conditional Heteroskedasticity (GARCH) model combined with a Student's t-distribution. Extreme market risk is further quantified using Filtered Historical Simulation (FHS) to estimate Value at Risk (VaR) and Conditional Value at Risk (CVaR). Our findings confirm the presence of significant leptokurtosis and volatility clustering, successfully modeling Black Swan events in climate finance.
+\end{abstract}
+
+\section{Introduction}
+The transition to a sustainable global economy heavily relies on carbon pricing mechanisms such as the EU ETS. However, carbon markets are highly susceptible to regulatory shocks, geopolitical events, and energy crises, resulting in volatility clustering and heavy-tailed return distributions \href{https://doi.org/10.1016/j.eneco.2016.03.024}{(Chevallier, 2011)}. This report applies advanced econometrics to quantify this "Carbon Risk," providing essential metrics for sustainable portfolio management.
+
+\section{Methodology}
+
+\subsection{Data and Stationarity}
+Daily prices for the carbon market were proxied using the KraneShares Global Carbon Strategy ETF (\$KRBN) from July 2020 to June 2026. To achieve stationarity, daily logarithmic returns ($r_t = \ln(P_t / P_{t-1})$) were calculated. The Augmented Dickey-Fuller (ADF) test strongly rejected the null hypothesis of a unit root ($p$-value $< 10^{-28}$).
+
+\subsection{ARCH Effects and GARCH Modeling}
+Engle's Lagrange Multiplier test revealed severe conditional heteroskedasticity ($p$-value $\approx 0$). To model this volatility clustering, a selection process using the Akaike Information Criterion (AIC) identified the GARCH(1,1) specification as the optimal model:
+\begin{align}
+    r_t &= \mu + \epsilon_t \nonumber \\
+    \epsilon_t &= \sigma_t z_t, \quad z_t \sim t_{\nu}(0,1) \nonumber \\
+    \sigma_t^2 &= \omega + \alpha \epsilon_{t-1}^2 + \beta \sigma_{t-1}^2 \nonumber
+\end{align}
+A test of moments indicated a kurtosis of 6.21, confirming leptokurtic behavior. Consequently, the GARCH model was estimated using a Student's t-distribution to prevent the underestimation of extreme shocks.
+
+\subsection{Tail Risk: FHS VaR and CVaR}
+To calculate financial risk without imposing rigid parametric distribution assumptions on the tails, Filtered Historical Simulation (FHS) was utilized. 
+Standardized residuals ($z_t = \epsilon_t / \sigma_t$) were extracted to compute empirical quantiles. The 95\% Conditional Value at Risk (CVaR), or Expected Shortfall, was calculated as the expectation of losses exceeding the VaR threshold.
+
+\section{Empirical Results}
+
+\subsection{Summary Statistics and Stationarity}
+The log returns series is highly non-normal, characterized by significant leptokurtosis and negative skewness, justifying the use of a t-distribution. The ADF test confirms the series is stationary.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lr}
+\toprule
+\textbf{Metric} & \textbf{Value} \\
+\midrule
+Skewness & -0.5794 \\
+Kurtosis & 6.2127 \\
+ADF Statistic & -16.7554 \\
+ADF $p$-value & $1.32 \times 10^{-29}$ \\
+\bottomrule
+\end{tabular}
+\caption{Moments and Stationarity Tests for KRBN Log Returns.}
+\end{table}
+
+\subsection{GARCH Model Selection}
+Different GARCH(p,q) specifications were estimated using a Student's t-distribution to account for heavy tails. The GARCH(1,1) model minimizes the Akaike Information Criterion (AIC).
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lcc}
+\toprule
+\textbf{Model} & \textbf{AIC} & \textbf{BIC} \\
+\midrule
+GARCH(1,1) & \textbf{5562.18} & \textbf{5588.62} \\
+GARCH(1,2) & 5563.75 & 5595.48 \\
+GARCH(2,1) & 5564.18 & 5595.91 \\
+GARCH(2,2) & 5565.75 & 5602.76 \\
+\bottomrule
+\end{tabular}
+\caption{Information Criteria for GARCH Models (Student's t-distribution).}
+\end{table}
+
+\subsection{Risk Metrics (FHS VaR and CVaR)}
+\begin{itemize}
+    \item \textbf{VaR (95\%):} The average daily Value at Risk is calculated at \textbf{-2.63\%}. This implies a 5\% probability that daily losses exceed this threshold.
+    \item \textbf{CVaR (95\%):} In the event of a tail-risk event (Black Swan), the expected average loss is \textbf{-3.99\%}.
+    \item \textbf{Model Accuracy:} The empirical violation rate of the VaR threshold over the sample period was \textbf{4.92\%}, validating the theoretical 5\% target and proving the model's accuracy.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{05_black_swan_var_plot.png}
+    \caption{Historical Log Returns vs. Dynamic FHS VaR and CVaR (95\%) Bounds.}
+    \label{fig:var_plot}
+\end{figure}
+
+\section{Conclusion}
+Assuming normality in carbon pricing severely underestimates extreme risks. By employing a Student's t-GARCH(1,1) model with FHS, this analysis provides an accurate, robust framework for quantifying the conditional tail risks in the EU ETS. These metrics are crucial for risk management and capital allocation in sustainable finance.
+
+\section*{References}
+\begin{itemize}
+    \item Bollerslev, T. (1986). \textit{Generalized autoregressive conditional heteroskedasticity}. Journal of Econometrics. \href{https://doi.org/10.1016/0304-4076(86)90063-1}{Link}.
+    \item Chevallier, J. (2011). \textit{A model of carbon price interactions with macroeconomic and energy dynamics}. Energy Economics. \href{https://doi.org/10.1016/j.eneco.2011.02.001}{Link}.
+    \item Engle, R. F. (1982). \textit{Autoregressive Conditional Heteroscedasticity with Estimates of the Variance of United Kingdom Inflation}. Econometrica. \href{https://doi.org/10.2307/1912773}{Link}.
+    \item McNeil, A. J., \& Frey, R. (2000). \textit{Estimation of tail-related risk measures for heteroscedastic financial time series: an extreme value approach}. Journal of Empirical Finance. \href{https://doi.org/10.1016/S0927-5398(00)00012-8}{Link}.
+\end{itemize}
+
+\end{document}

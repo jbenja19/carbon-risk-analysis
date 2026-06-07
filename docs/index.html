@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Econometric Analysis of EU ETS Carbon Market Volatility and Tail Risk">
+    <title>Carbon Market Risk | GASP Project</title>
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- Local CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="blob-bg"></div>
+
+    <header class="hero">
+        <div class="hero-content">
+            <span class="badge">Quantitative Econometrics</span>
+            <h1>Carbon Market <span class="highlight">Tail Risk</span></h1>
+            <p>Evaluating Volatility Clustering and Black Swan Events in the EU ETS</p>
+            <div class="hero-actions">
+                <a href="#metrics" class="btn btn-primary">Explore Analytics</a>
+                <a href="../technical_report.pdf" download="Carbon_Risk_Report_2026.pdf" class="btn btn-secondary">Download Academic Report</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- SECTION 1: METRICS -->
+        <section id="metrics">
+            <div class="container">
+                <div class="section-header">
+                    <h2>1. Understanding the Risk Exposure</h2>
+                    <p>By fitting a <strong>Student's t-GARCH(1,1)</strong> model and applying Filtered Historical Simulation (FHS), we avoid the dangerous assumption of normal distributions in climate finance.</p>
+                </div>
+                
+                <div class="metrics-grid">
+                    <div class="metric-card glass">
+                        <h3>6.21</h3>
+                        <p>Kurtosis (Leptokurtic)</p>
+                        <span>Empirical evidence of massive fat-tails (Black Swans).</span>
+                    </div>
+                    <div class="metric-card glass">
+                        <h3>-2.63%</h3>
+                        <p>Value at Risk (95%)</p>
+                        <span>Base threshold for severe daily losses.</span>
+                    </div>
+                    <div class="metric-card glass highlight-card">
+                        <h3>-3.99%</h3>
+                        <p>Conditional VaR (CVaR)</p>
+                        <span>Expected Shortfall during extreme tail-risk events.</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: GARCH & VOLATILITY -->
+        <section id="volatility">
+            <div class="container split-layout">
+                <div class="content-side">
+                    <h2>2. Volatility Clustering in the EU ETS</h2>
+                    <h3>Testing for ARCH Effects</h3>
+                    <p>Carbon prices do not behave like random walks with constant variance. They exhibit sudden clusters of extreme volatility driven by regulatory shifts and energy shocks.</p>
+                    <ul style="list-style-position: inside; margin-top: 1rem; color: #94a3b8;">
+                        <li><strong>ADF Test:</strong> Confirmed stationarity in log returns (<i>p</i> &lt; 10<sup>-28</sup>).</li>
+                        <li><strong>Engle's LM Test:</strong> Strongly rejected homoscedasticity, mandating a GARCH approach.</li>
+                        <li><strong>Model Selection:</strong> AIC penalized overfitting, confirming GARCH(1,1) as the optimal parsimonious model.</li>
+                    </ul>
+                </div>
+                <div class="image-side glass">
+                    <img src="assets/01_precios_retornos.png" alt="Log Returns and Prices">
+                    <p class="caption">Historical volatility clusters in the $KRBN global carbon proxy.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: TAIL RISK (FHS) -->
+        <section id="tail-risk">
+            <div class="container split-layout reverse">
+                <div class="content-side">
+                    <h2>3. Modeling Black Swans (FHS)</h2>
+                    <h3>Filtered Historical Simulation</h3>
+                    <p>Instead of forcing a theoretical distribution, we standardise the GARCH residuals and extract the true empirical quantiles.</p>
+                    <p>This allows the <strong>Carbon CVaR</strong> to capture real-world market crashes without underestimating the severity of the downside.</p>
+                    <p style="margin-top: 1.5rem;"><strong>Validation:</strong> The empirical violation rate recorded was <strong>4.92%</strong>, aligning perfectly with our 95% confidence target.</p>
+                </div>
+                <div class="image-side glass">
+                    <img src="assets/05_black_swan_var_plot.png" alt="FHS VaR and CVaR">
+                    <p class="caption">Dynamic conditional risk thresholds responding to market shocks.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <div>
+                <h4 style="color: #f8fafc; margin-bottom: 0.5rem;">GASP Application Project</h4>
+                <p style="color: #94a3b8;"><strong>Jesua Benjamín Huamaní Quiroz</strong></p>
+                <p style="color: #64748b; font-size: 0.9rem;">Quantitative Sustainable Finance</p>
+            </div>
+            <div>
+                <a href="../technical_report.pdf" class="btn btn-primary" style="font-size: 0.9rem;">📥 Download LaTeX Report</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

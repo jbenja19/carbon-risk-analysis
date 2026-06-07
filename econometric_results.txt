@@ -1,0 +1,60 @@
+=== REPORTE ECONOMÉTRICO: MERCADOS DE CARBONO (EU ETS PROXY) ===
+
+1. PRUEBAS DE ESTACIONARIEDAD (Augmented Dickey-Fuller)
+------------------------------------------------------------
+ADF sobre Retornos Logarítmicos:
+  Estadístico: -16.7554, p-value: 1.3233e-29
+  Conclusión: Estacionaria
+
+2. SELECCIÓN DE MODELO GARCH (Asumiendo colas pesadas: T-Student)
+------------------------------------------------------------
+GARCH(1,1) t-Student -> AIC: 5562.1757 | BIC: 5588.6169
+GARCH(1,2) t-Student -> AIC: 5563.7465 | BIC: 5595.4760
+GARCH(2,1) t-Student -> AIC: 5564.1757 | BIC: 5595.9052
+GARCH(2,2) t-Student -> AIC: 5565.7465 | BIC: 5602.7642
+
+=> MODELO ÓPTIMO SELECCIONADO: GARCH(1,1) con T-Student
+                        Constant Mean - GARCH Model Results                         
+====================================================================================
+Dep. Variable:                         KRBN   R-squared:                       0.000
+Mean Model:                   Constant Mean   Adj. R-squared:                  0.000
+Vol Model:                            GARCH   Log-Likelihood:               -2776.09
+Distribution:      Standardized Student's t   AIC:                           5562.18
+Method:                  Maximum Likelihood   BIC:                           5588.62
+                                              No. Observations:                 1463
+Date:                      Sun, Jun 07 2026   Df Residuals:                     1462
+Time:                              12:32:56   Df Model:                            1
+                                  Mean Model                                 
+=============================================================================
+                 coef    std err          t      P>|t|       95.0% Conf. Int.
+-----------------------------------------------------------------------------
+mu             0.0142  3.759e-02      0.379      0.705 [-5.943e-02,8.792e-02]
+                              Volatility Model                             
+===========================================================================
+                 coef    std err          t      P>|t|     95.0% Conf. Int.
+---------------------------------------------------------------------------
+omega          0.0416  3.133e-02      1.327      0.184 [-1.982e-02,  0.103]
+alpha[1]       0.0672  2.806e-02      2.396  1.656e-02  [1.224e-02,  0.122]
+beta[1]        0.9213  3.405e-02     27.059 2.985e-161    [  0.855,  0.988]
+                              Distribution                              
+========================================================================
+                 coef    std err          t      P>|t|  95.0% Conf. Int.
+------------------------------------------------------------------------
+nu             6.4506      1.058      6.098  1.073e-09 [  4.377,  8.524]
+========================================================================
+
+Covariance estimator: robust
+
+3. ANÁLISIS DE RIESGO: CARBON VaR & CVaR (Simulación Histórica Filtrada)
+------------------------------------------------------------
+Test de Momentos de la Serie:
+  Asimetría (Skewness): -0.5794 (Mercado sesgado hacia pérdidas)
+  Curtosis: 6.2127 (>3 indica Colas Pesadas / Cisnes Negros muy frecuentes)
+
+Métricas al 95% de Confianza (FHS):
+  VaR Promedio Diario: -2.63%
+  CVaR Promedio Diario (Riesgo de Cola Extremo): -3.99%
+  Tasa empírica de excedencias del VaR: 4.92% (Esperado: 5.00%)
+
+Interpretación FHS:
+Al abandonar el supuesto de normalidad y usar la Simulación Histórica Filtrada, nuestro CVaR (3.99%) captura fielmente los peores shocks reales del mercado (Cisnes Negros), evitando la subestimación del riesgo.
