@@ -1,5 +1,9 @@
 # EU ETS Carbon Market Volatility & Risk Analysis
 
+[![Live Presentation](https://img.shields.io/badge/Live_Presentation-View_Now-blue?style=for-the-badge&logo=netlify)](https://financial-environmental-risk.netlify.app/)
+
+👉 **[Click here to view the Interactive Web Presentation](https://financial-environmental-risk.netlify.app/)**
+
 ## Project Overview
 This repository contains an advanced econometric analysis of the European Union Emissions Trading System (EU ETS) carbon prices. The primary objective is to model conditional volatility and assess "tail risk" (Black Swan events) using a **GARCH(1,1)** framework paired with a **Student's t-distribution** and **Filtered Historical Simulation (FHS)**. 
 
